@@ -6,7 +6,10 @@ const { promisify } = require('node:util');
 
 const scrypt = promisify(crypto.scrypt);
 const ROOT = __dirname;
-const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
+const BUNDLED_DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = path.resolve(
+  process.env.DATA_DIR || (process.env.VERCEL ? '/tmp/hill-country-data' : BUNDLED_DATA_DIR)
+);
 const PROD = process.env.NODE_ENV === 'production';
 const HOST = process.env.HOST || (PROD ? '0.0.0.0' : '127.0.0.1');
 const DB_FILE = path.join(DATA_DIR, 'database.json');
@@ -176,12 +179,19 @@ async function loadDatabase() {
     const parsed = JSON.parse(await fs.promises.readFile(DB_FILE, 'utf8'));
     if (Array.isArray(parsed.properties)) parsed.properties.forEach(applyPropertyDefaults);
     return parsed;
-  }
-  catch (error) {
+  } catch (error) {
     if (error.code !== 'ENOENT') throw error;
-    const db = seedDatabase();
-    await saveDatabase(db);
-    return db;
+    try {
+      const bundledDb = path.join(BUNDLED_DATA_DIR, 'database.json');
+      const parsed = JSON.parse(await fs.promises.readFile(bundledDb, 'utf8'));
+      if (Array.isArray(parsed.properties)) parsed.properties.forEach(applyPropertyDefaults);
+      await saveDatabase(parsed);
+      return parsed;
+    } catch {
+      const db = seedDatabase();
+      await saveDatabase(db);
+      return db;
+    }
   }
 }
 
@@ -505,33 +515,61 @@ async function serveStatic(req, res, url) {
   }
 }
 
-async function main() {
-  db = await loadDatabase();
-  const photoDataSource = fs.readFileSync(path.join(ROOT, 'property-data.js'), 'utf8');
-  const photoMatch = photoDataSource.match(/window\.PROPERTY_PHOTOS\s*=\s*(\[[\s\S]*\]);/);
-  global.photoData = photoMatch ? JSON.parse(photoMatch[1]) : [];
-  await setupAdmin();
-  const server = http.createServer(async (req, res) => {
-    try {
-      res.setHeader('X-Content-Type-Options', 'nosniff');
-      res.setHeader('X-Frame-Options', 'DENY');
-      res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-      res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'");
-      if (PROD) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
-      const origin = req.headers.origin;
-      if (origin && !['GET', 'HEAD'].includes(req.method) && origin.replace(/^https?:\/\//, '') !== req.headers.host) return json(res, 403, { error: 'Cross-site request refused.' });
-      if (req.url === '/health') return json(res, 200, { ok: true });
-      const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-      if (url.pathname.startsWith('/api/')) await handleApi(req, res, url);
-      else if (['GET', 'HEAD'].includes(req.method)) await serveStatic(req, res, url);
-      else json(res, 405, { error: 'Method not allowed.' }, { Allow: 'GET, HEAD' });
-    } catch (error) {
-      console.error(error);
-      if (!res.headersSent) json(res, error.status || 500, { error: error.status ? error.message : 'Something went wrong.' });
-      else res.destroy();
-    }
-  });
-  server.listen(PORT, HOST, () => console.log(`Hill Country Nature Retreat is running at http://${HOST}:${PORT}`));
+let initPromise = null;
+
+async function ensureInitialized() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      db = await loadDatabase();
+      const photoDataSource = fs.readFileSync(path.join(ROOT, 'property-data.js'), 'utf8');
+      const photoMatch = photoDataSource.match(/window\.PROPERTY_PHOTOS\s*=\s*(\[[\s\S]*\]);/);
+      global.photoData = photoMatch ? JSON.parse(photoMatch[1]) : [];
+      await setupAdmin();
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+async function requestHandler(req, res) {
+  try {
+    await ensureInitialized();
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+    );
+    if (PROD) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+    const origin = req.headers.origin;
+    if (origin && !['GET', 'HEAD'].includes(req.method) && origin.replace(/^https?:\/\//, '') !== req.headers.host) {
+      return json(res, 403, { error: 'Cross-site request refused.' });
+    }
+    if (req.url === '/health') return json(res, 200, { ok: true });
+    const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    if (url.pathname.startsWith('/api/')) await handleApi(req, res, url);
+    else if (['GET', 'HEAD'].includes(req.method)) await serveStatic(req, res, url);
+    else json(res, 405, { error: 'Method not allowed.' }, { Allow: 'GET, HEAD' });
+  } catch (error) {
+    console.error(error);
+    if (!res.headersSent) json(res, error.status || 500, { error: error.status ? error.message : 'Something went wrong.' });
+    else res.destroy();
+  }
+}
+
+if (!process.env.VERCEL) {
+  ensureInitialized()
+    .then(() => {
+      const server = http.createServer(requestHandler);
+      server.listen(PORT, HOST, () => console.log(`Hill Country Nature Retreat is running at http://${HOST}:${PORT}`));
+    })
+    .catch((error) => {
+      console.error(error);
+      process.exitCode = 1;
+    });
+}
+
+module.exports = requestHandler;
