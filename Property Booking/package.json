@@ -1,0 +1,13 @@
+{
+  "name": "hill-country-retreat-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marlena’s Hill Country Nature Retreat booking website and admin dashboard",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

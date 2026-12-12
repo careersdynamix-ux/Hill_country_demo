@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141e18">
+  <meta name="description" content="Find a slower kind of stay at Marlena’s Hill Country Nature Retreat in Blanco, Texas. Hand-built cabin, secluded Airstream, treehouse, and full retreat with pool.">
+  <title>Hill Country Nature Retreat — Blanco, Texas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enhancements.css">
+</head>
+<body>
+  <!-- SCROLL PROGRESS & AMBIENT CURSOR -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient-cursor" id="ambient-cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement">
+    <span>Blanco, Texas · Eco-Friendly Homestead · 4.98 ★ Superhost</span>
+    <a href="#search-bar">Check dates <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="Hill Country Nature Retreat home">
+      <span class="brand-mark">h</span>
+      <span class="brand-text">hill country<span class="brand-light"> nature retreat</span></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#stays" data-nav="stays">Stays</a>
+      <a href="#categories" data-nav="categories">Categories</a>
+      <a href="#highlights" data-nav="highlights">Highlights</a>
+      <a href="#story" data-nav="story">About Host</a>
+      <a href="#reviews" data-nav="reviews">Reviews</a>
+      <a href="#faq" data-nav="faq">FAQ</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-cta magnetic" href="#search-bar">Check Availability <span aria-hidden="true">↗</span></a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- CINEMATIC FULL-SCREEN HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img class="hero-bg-img" src="/assets/P1/91a32adc-08dc-498c-bf1d-7d3415ab3e20.jpeg" alt="">
+        <div class="hero-mesh"></div>
+        <div class="hero-grain"></div>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow hero-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>BLANCO, TEXAS · HILL COUNTRY NATURE RETREAT</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="reveal-line"><span>Stay close</span></span>
+            <span class="reveal-line"><span>to <em>nature.</em></span></span>
+          </h1>
+
+          <p class="hero-intro">A lovingly built eco-friendly homestead in the Texas Hill Country. Handcrafted from reclaimed lumber by Marlena &amp; Eugene—come for the quiet, stay for the feeling of being right at home.</p>
+
+          <div class="hero-ctas">
+            <a class="button button-clay magnetic" href="#stays">Explore the Stays <span aria-hidden="true">↓</span></a>
+            <a class="button button-glass magnetic" href="#story">Meet Your Hosts</a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-metric">
+              <strong>★ <span class="counter" data-target="4.98" data-decimals="2">4.98</span></strong>
+              <span>Host Rating</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-metric">
+              <strong><span class="counter" data-target="970" data-suffix="+">970+</span></strong>
+              <span>Guest Reviews</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-metric">
+              <strong><span class="counter" data-target="11" data-suffix=" Years">11 Years</span></strong>
+              <span>Superhost</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-parallax="0.08">
+          <div class="hero-glass-card tilt-card">
+            <div class="hero-frame-main">
+              <img src="/assets/P3/9eafa44d-33c2-4ba7-979a-905028720524.jpeg" alt="The Treehouse surrounded by lush Texas Hill Country trees">
+              <div class="photo-caption">
+                <span>THE TREEHOUSE · BLANCO, TX</span>
+                <span>★ 4.99 · 203 reviews</span>
+              </div>
+            </div>
+            <div class="hero-glass-footer">
+              <div>
+                <span class="glass-eyebrow">FEATURED ESCAPE</span>
+                <strong>4 Handcrafted Stays</strong>
+              </div>
+              <a href="#stays" class="glass-arrow magnetic" aria-label="Jump to stays">↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#search-bar" class="scroll-cue" aria-label="Scroll to search">
+        <span class="scroll-cue-text">SCROLL TO EXPLORE</span>
+        <span class="scroll-cue-line"><i></i></span>
+      </a>
+    </section>
+
+    <!-- PROPERTY SEARCH BAR -->
+    <section class="search-section" id="search-bar" aria-label="Search available stays">
+      <form class="search-card reveal-up" id="search-form">
+        <div class="search-field">
+          <label for="search-category">Stay Type</label>
+          <select id="search-category" name="category">
+            <option value="all">All 4 Stays</option>
+            <option value="CABIN">The Cabin</option>
+            <option value="AIRSTREAM">The Airstream</option>
+            <option value="TREEHOUSE">The Treehouse</option>
+            <option value="FULL RETREAT">All Spaces + Pool</option>
+          </select>
+        </div>
+
+        <div class="search-field">
+          <label for="search-checkin">Check-in</label>
+          <input id="search-checkin" name="checkin" type="date">
+        </div>
+
+        <div class="search-field">
+          <label for="search-checkout">Check-out</label>
+          <input id="search-checkout" name="checkout" type="date">
+        </div>
+
+        <div class="search-field">
+          <label for="search-guests">Guests</label>
+          <select id="search-guests" name="guests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="6">6 guests</option>
+            <option value="8">8 guests</option>
+            <option value="10">10 guests</option>
+          </select>
+        </div>
+
+        <div class="search-actions">
+          <button type="submit" class="button button-dark search-submit magnetic">Search Stays <span>→</span></button>
+          <button type="button" class="button-reset" id="search-reset" hidden>Reset</button>
+        </div>
+      </form>
+      <p class="search-feedback" id="search-feedback" aria-live="polite" hidden></p>
+    </section>
+
+    <!-- PROPERTY CATEGORIES -->
+    <section class="categories-section" id="categories">
+      <div class="section-heading reveal-up">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> BROWSE BY STAY</p>
+          <h2>Four distinct ways to <em>unwind.</em></h2>
+        </div>
+        <p class="section-aside">Choose an intimate hideaway for two, a family cabin among the oaks, or reserve the entire retreat with the pool.</p>
+      </div>
+
+      <div class="category-grid">
+        <button type="button" class="category-card tilt-card reveal-up" data-delay="0" data-filter-cat="CABIN" data-cursor="Filter">
+          <img src="/assets/P1/91a32adc-08dc-498c-bf1d-7d3415ab3e20.jpeg" alt="The Cabin" loading="lazy">
+          <div class="category-overlay">
+            <span class="cat-tag">Up to 4 guests</span>
+            <h3>Hand-Built Cabin</h3>
+          </div>
+        </button>
+        <button type="button" class="category-card tilt-card reveal-up" data-delay="1" data-filter-cat="AIRSTREAM" data-cursor="Filter">
+          <img src="/assets/P2/00f72bf8-034b-4d55-aaa4-b25fdb29b872.jpg" alt="Secluded Nature Airstream" loading="lazy">
+          <div class="category-overlay">
+            <span class="cat-tag">Up to 2 guests</span>
+            <h3>Secluded Airstream</h3>
+          </div>
+        </button>
+        <button type="button" class="category-card tilt-card reveal-up" data-delay="2" data-filter-cat="TREEHOUSE" data-cursor="Filter">
+          <img src="/assets/P3/9eafa44d-33c2-4ba7-979a-905028720524.jpeg" alt="The Treehouse" loading="lazy">
+          <div class="category-overlay">
+            <span class="cat-tag">Up to 3 guests</span>
+            <h3>Canopy Treehouse</h3>
+          </div>
+        </button>
+        <button type="button" class="category-card tilt-card reveal-up" data-delay="3" data-filter-cat="FULL RETREAT" data-cursor="Filter">
+          <img src="/assets/P4/385518d2-d76e-4530-bd1d-d00d9869707a.jpeg" alt="All Spaces + Pool" loading="lazy">
+          <div class="category-overlay">
+            <span class="cat-tag">Up to 10 guests</span>
+            <h3>Full Retreat + Pool</h3>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- FEATURED PROPERTY LISTINGS -->
+    <section class="stays-section" id="stays">
+      <div class="section-heading reveal-up">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> MARLENA’S LISTINGS</p>
+          <h2>Find your <em>Hill Country</em> hideaway.</h2>
+        </div>
+        <p class="section-aside">Click any property to browse the full photo gallery, check availability for your dates, and send a booking request.</p>
+      </div>
+
+      <div class="stay-grid" id="stay-grid" aria-live="polite">
+        <div class="loading-cards">Loading available stays…</div>
+      </div>
+
+      <p class="listing-note reveal-up">Sample rates and capacities are clearly labeled where applicable. Final availability is confirmed personally by your host.</p>
+    </section>
+
+    <!-- PROPERTY HIGHLIGHTS -->
+    <section class="highlights-section" id="highlights">
+      <div class="section-heading reveal-up">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE HOMESTEAD EXPERIENCE</p>
+          <h2>Built by hand. Powered by <em>nature.</em></h2>
+        </div>
+      </div>
+
+      <div class="highlights-grid">
+        <article class="highlight-card reveal-up" data-delay="0">
+          <span class="highlight-num">01</span>
+          <h3>Reclaimed Craftsmanship</h3>
+          <p>Every cabin, deck, and treehouse detail was built by Marlena &amp; Eugene without hired help, using reclaimed lumber and recycled materials.</p>
+        </article>
+        <article class="highlight-card reveal-up" data-delay="1">
+          <span class="highlight-num">02</span>
+          <h3>Solar &amp; Rainwater</h3>
+          <p>The homestead blends grid power with solar energy and rainwater catchment, caring gently for the surrounding Texas Hill Country land.</p>
+        </article>
+        <article class="highlight-card reveal-up" data-delay="2">
+          <span class="highlight-num">03</span>
+          <h3>Trails, Garden &amp; Chickens</h3>
+          <p>Step straight onto quiet nature trails, wander past the small homestead garden, and wake up to unhurried country mornings.</p>
+        </article>
+        <article class="highlight-card reveal-up" data-delay="3">
+          <span class="highlight-num">04</span>
+          <h3>Open-Air Pool &amp; Gathering</h3>
+          <p>Book an individual retreat or reserve All Spaces + Pool for up to 10 guests with shared outdoor living under the canopy.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT THE HOST -->
+    <section class="host-story" id="story">
+      <div class="host-photo reveal-mask" data-parallax="0.05">
+        <img src="/assets/P2/0dd10138-884e-4bb8-a606-2e1edc4e7da7.jpg" alt="A shaded outdoor gathering spot beneath the homestead trees" loading="lazy">
+        <span>THE LAND IS PART OF THE STAY</span>
+      </div>
+      <div class="host-copy reveal-up">
+        <p class="eyebrow"><span class="eyebrow-line"></span> MEET YOUR HOSTS</p>
+        <h2>Made with care.<br><em>Hosted with heart.</em></h2>
+        <p>Marlena and her husband Eugene built their eco-friendly homestead and rentals themselves, from the ground up, without hired help. They work mainly with reclaimed lumber and recycled materials, and keep improving the land they steward.</p>
+        <p>Their place runs on grid power with solar, gathers rainwater, and has chickens and a small garden. There is usually another project underway, and always a warm welcome waiting.</p>
+
+        <div class="host-stats">
+          <div><strong><span class="counter" data-target="4.98" data-decimals="2">4.98</span></strong><span>HOST RATING</span></div>
+          <div><strong><span class="counter" data-target="970">970</span></strong><span>GUEST REVIEWS</span></div>
+          <div><strong><span class="counter" data-target="11" data-suffix=" YEARS">11 YEARS</span></strong><span>HOSTING</span></div>
+        </div>
+
+        <div class="host-verified">✳ IDENTITY VERIFIED · SUPERHOST · BLANCO, TEXAS</div>
+        <p class="host-interests"><strong>Marlena’s interests:</strong> Animals · Building things · Crafting · Outdoors · Reading</p>
+      </div>
+    </section>
+
+    <!-- GUEST TESTIMONIALS -->
+    <section class="quote-band" id="reviews">
+      <div class="quote-inner reveal-up">
+        <span class="quote-ornament" aria-hidden="true">“</span>
+        <blockquote>“The perfect getaway!! Such a cute and charming place.”</blockquote>
+        <span class="quote-credit">VERIFIED GUEST REVIEW · HILL COUNTRY NATURE RETREAT</span>
+
+        <div class="review-summary-grid">
+          <div class="review-pill reveal-up" data-delay="0">
+            <strong>The Cabin</strong>
+            <span>★ 4.99 · 557 reviews</span>
+          </div>
+          <div class="review-pill reveal-up" data-delay="1">
+            <strong>The Treehouse</strong>
+            <span>★ 4.99 · 203 reviews</span>
+          </div>
+          <div class="review-pill reveal-up" data-delay="2">
+            <strong>The Airstream</strong>
+            <span>★ 4.99 · 160 reviews</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faq">
+      <div class="section-heading reveal-up">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> GOOD TO KNOW</p>
+          <h2>Frequently asked <em>questions.</em></h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item reveal-up" open>
+          <summary>How does the booking request process work?</summary>
+          <p>Choose your preferred stay, check availability for your dates, and submit a booking request. Your request is sent directly to Marlena with a unique booking reference. Pending requests do not lock dates—Marlena personally reviews availability and follows up with you to arrange the advance payment and confirm your stay.</p>
+        </details>
+        <details class="faq-item reveal-up">
+          <summary>Is any payment charged online when I submit a request?</summary>
+          <p>No payment is taken online. You will see a transparent nightly price estimate before submitting, and Marlena will confirm the final rate and advance payment instructions directly with you.</p>
+        </details>
+        <details class="faq-item reveal-up">
+          <summary>Can we book the entire retreat for a family or group?</summary>
+          <p>Yes. Select <strong>All Spaces + Pool at Hill Country Nature Retreat</strong> to reserve the full retreat for up to 10 guests, including 4 bedrooms, 3 bathrooms, and the shared outdoor pool area.</p>
+        </details>
+        <details class="faq-item reveal-up">
+          <summary>What makes the homestead eco-friendly?</summary>
+          <p>Marlena and Eugene built the rentals using reclaimed lumber and recycled materials. The property uses grid power supplemented by solar, rainwater catchment, and maintains a small garden and chickens.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="contact-card reveal-up">
+        <div class="contact-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> PLAN YOUR VISIT</p>
+          <h2>Questions before <em>you book?</em></h2>
+          <p>Whether you’re planning a quiet weekend for two or a group gathering at All Spaces + Pool, send a note with your preferred dates and Marlena will reply promptly.</p>
+          <div class="contact-details">
+            <div><span>LOCATION</span><strong>Blanco, Texas · Texas Hill Country</strong></div>
+            <div><span>HOST STATUS</span><strong>Superhost · 11 Years Hosting</strong></div>
+          </div>
+        </div>
+        <div class="contact-action">
+          <h3>Ready to check dates?</h3>
+          <p>Pick a stay below to open the enquiry form and receive an instant booking reference.</p>
+          <div class="contact-stay-picker">
+            <label for="quick-stay-select">Choose a property</label>
+            <select id="quick-stay-select"></select>
+            <button type="button" class="button button-dark magnetic" id="quick-request-btn">Send a Booking Request <span>→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a class="brand footer-brand" href="#top">
+          <span class="brand-mark">h</span>
+          <span class="brand-text">hill country<span class="brand-light"> nature retreat</span></span>
+        </a>
+        <p>Good places for unhurried days. Hand-built eco-friendly stays in Blanco, Texas.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Explore</h4>
+        <a href="#stays">The Stays</a>
+        <a href="#categories">Categories</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#story">About Marlena</a>
+      </div>
+      <div class="footer-links-col">
+        <h4>Guest Info</h4>
+        <a href="#reviews">Guest Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact Host</a>
+        <a href="/admin.html">Host Portal</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Hill Country Nature Retreat · Blanco, Texas</span>
+      <span>Built with reclaimed materials &amp; care</span>
+    </div>
+  </footer>
+
+  <!-- PROPERTY DETAILS MODAL -->
+  <dialog id="stay-dialog" class="stay-dialog" aria-label="Property details">
+    <button type="button" class="dialog-close" aria-label="Close details">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <!-- BOOKING REQUEST MODAL -->
+  <dialog id="request-dialog" class="request-dialog" aria-label="Booking request">
+    <button type="button" class="dialog-close" aria-label="Close request form">×</button>
+    <div id="request-content"></div>
+  </dialog>
+
+  <script src="property-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

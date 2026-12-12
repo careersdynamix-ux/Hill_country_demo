@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233129">
+  <title>Host Portal · Hill Country Nature Retreat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <!-- ISOLATED LOGIN SCREEN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-shell">
+      <a class="brand login-brand" href="/">
+        <span class="brand-mark">h</span>
+        <span class="brand-text">hill country<span class="brand-light"> nature retreat</span></span>
+      </a>
+
+      <div class="login-card">
+        <div class="login-badge">
+          <span class="badge-dot"></span>
+          <span>HOST PORTAL</span>
+        </div>
+        <h1>Welcome <em>back.</em></h1>
+        <p class="login-subtitle">Sign in with your administrator password to manage bookings, listings, and retreat availability.</p>
+
+        <form id="login-form" novalidate>
+          <div class="field-group">
+            <label for="admin-password">Administrator Password</label>
+            <div class="password-wrap">
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your host password" required>
+              <button type="button" class="toggle-password" id="toggle-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="admin-error" id="login-error" role="alert" hidden></div>
+
+          <button class="btn-primary login-submit" type="submit" id="login-submit">
+            <span>Sign In to Dashboard</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="login-footer-links">
+          <a class="back-link" href="/">← Back to Website</a>
+          <span class="secure-note">Protected Session</span>
+        </div>
+      </div>
+
+      <p class="login-foot">Marlena’s Hill Country Nature Retreat · Blanco, Texas</p>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED ADMIN DASHBOARD (HIDDEN UNTIL LOGIN) -->
+  <div id="dashboard" class="dashboard" hidden>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <aside class="sidebar" id="admin-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="/">
+          <span class="brand-mark">h</span>
+          <span class="brand-text">hill country<span class="brand-light"> retreat</span></span>
+        </a>
+        <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation">×</button>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="side-label">MANAGEMENT</p>
+        <nav class="side-nav">
+          <button type="button" class="side-link active" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">◫</span>
+            <span class="nav-label">Overview</span>
+          </button>
+          <button type="button" class="side-link" data-view="bookings">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span class="nav-label">Booking Requests</span>
+            <span id="request-count" class="side-count" hidden>0</span>
+          </button>
+          <button type="button" class="side-link" data-view="properties">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span class="nav-label">Properties</span>
+          </button>
+          <button type="button" class="side-link" data-view="availability">
+            <span class="nav-icon" aria-hidden="true">▦</span>
+            <span class="nav-label">Availability Calendar</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="admin-profile">
+          <div class="profile-avatar" aria-hidden="true">M</div>
+          <div class="profile-info">
+            <strong>Marlena</strong>
+            <span>Superhost · Blanco, TX</span>
+          </div>
+        </div>
+        <div class="side-actions">
+          <a class="side-action-link" href="/" target="_blank" rel="noopener">View Website ↗</a>
+          <button type="button" id="logout-button" class="logout-btn">Sign Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="admin-content-wrap">
+      <header class="admin-top">
+        <div class="admin-top-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="admin-sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <div>
+            <p class="eyebrow" id="view-eyebrow">DASHBOARD OVERVIEW</p>
+            <h1 id="view-title">Good day, Marlena</h1>
+          </div>
+        </div>
+
+        <div class="admin-top-right">
+          <div class="status-indicator" title="Connected to backend">
+            <span class="status-dot"></span>
+            <span id="sync-status">Live</span>
+          </div>
+          <button type="button" class="notif-pill" id="notif-pill" data-goto="bookings" title="View pending requests">
+            <span>Pending</span>
+            <strong id="header-pending-count">0</strong>
+          </button>
+          <button type="button" class="btn-outline refresh-btn" id="refresh-btn" title="Refresh data">
+            <span aria-hidden="true">↻</span>
+            <span class="refresh-label">Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <main class="admin-main">
+        <!-- 1. OVERVIEW SECTION -->
+        <section id="overview-view" class="admin-view">
+          <div id="stats" class="stats-grid"></div>
+
+          <div class="overview-grid">
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">LATEST ACTIVITY</p>
+                  <h2>Recent Booking Activity</h2>
+                </div>
+                <button type="button" class="btn-text" data-goto="bookings">View all requests →</button>
+              </div>
+              <div id="recent-bookings"></div>
+            </div>
+
+            <aside class="panel host-guide-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">HOST WORKFLOW</p>
+                  <h2>Booking Checklist</h2>
+                </div>
+              </div>
+              <ul class="workflow-list">
+                <li><strong>1. Review enquiry</strong><span>Pending requests do not hold dates on the calendar.</span></li>
+                <li><strong>2. Contact guest</strong><span>Confirm availability and share advance payment details.</span></li>
+                <li><strong>3. Confirm stay</strong><span>Marking a request <em>Confirmed</em> automatically blocks those dates.</span></li>
+              </ul>
+              <div class="quick-actions-box">
+                <button type="button" class="btn-outline" data-goto="availability">Open Availability Calendar</button>
+                <button type="button" class="btn-outline" data-goto="properties">Manage Listings</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 2. BOOKING REQUESTS SECTION -->
+        <section id="bookings-view" class="admin-view" hidden>
+          <div class="panel">
+            <div class="panel-heading bookings-toolbar">
+              <div>
+                <p class="eyebrow">GUEST ENQUIRIES</p>
+                <h2>Booking Requests <span id="bookings-shown-count" class="count-chip"></span></h2>
+              </div>
+              <div class="toolbar-controls">
+                <input type="search" id="booking-search" placeholder="Search guest, ref, property…" aria-label="Search bookings">
+                <select id="booking-filter" aria-label="Filter bookings by status">
+                  <option value="all">All statuses</option>
+                  <option value="pending_review">New / pending review</option>
+                  <option value="awaiting_advance">Awaiting advance</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="declined">Declined</option>
+                  <option value="cancelled">Cancelled</option>
+                  <option value="expired">Expired</option>
+                </select>
+              </div>
+            </div>
+            <div id="booking-list"></div>
+          </div>
+        </section>
+
+        <!-- 3. PROPERTIES SECTION -->
+        <section id="properties-view" class="admin-view" hidden>
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">YOUR RETREAT</p>
+                <h2>Properties &amp; Pricing</h2>
+              </div>
+              <span class="quiet-note">Changes update the live website immediately upon saving.</span>
+            </div>
+            <div id="property-list" class="property-list"></div>
+          </div>
+        </section>
+
+        <!-- 4. AVAILABILITY CALENDAR SECTION -->
+        <section id="availability-view" class="admin-view" hidden>
+          <div class="availability-layout">
+            <div class="panel calendar-panel">
+              <div class="panel-heading calendar-header">
+                <div>
+                  <p class="eyebrow">AVAILABILITY CALENDAR</p>
+                  <h2 id="calendar-month-label">Calendar</h2>
+                </div>
+                <div class="calendar-controls">
+                  <select id="calendar-property-select" aria-label="Select property for calendar"></select>
+                  <div class="calendar-nav-btns">
+                    <button type="button" class="btn-outline btn-sm" id="cal-prev" aria-label="Previous month">←</button>
+                    <button type="button" class="btn-outline btn-sm" id="cal-today">Today</button>
+                    <button type="button" class="btn-outline btn-sm" id="cal-next" aria-label="Next month">→</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="calendar-legend">
+                <span><i class="legend-dot available"></i> Available</span>
+                <span><i class="legend-dot booked"></i> Confirmed Stay</span>
+                <span><i class="legend-dot blocked"></i> Manually Blocked</span>
+                <span class="legend-hint">Tip: Click start &amp; end dates to prefill the block form.</span>
+              </div>
+
+              <div id="calendar-grid" class="calendar-grid" aria-live="polite"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">BLOCK DATES</p>
+                  <h2>Manual Date Block</h2>
+                </div>
+              </div>
+              <p class="panel-intro">Manually blocked dates and confirmed bookings cannot receive new guest requests.</p>
+              <form id="block-form" class="block-form">
+                <label>Property
+                  <select name="propertyId" id="block-property-select" required></select>
+                </label>
+                <div class="block-dates-row">
+                  <label>From (Check-in)
+                    <input name="start" id="block-start" type="date" required>
+                  </label>
+                  <label>To (Check-out)
+                    <input name="end" id="block-end" type="date" required>
+                  </label>
+                </div>
+                <label>Note (optional)
+                  <input name="note" maxlength="150" placeholder="e.g., Personal stay, maintenance">
+                </label>
+                <button class="btn-primary" type="submit">Block Selected Dates →</button>
+              </form>
+
+              <div class="blocks-section-header">
+                <h3>Active Manual Blocks</h3>
+              </div>
+              <div id="block-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
